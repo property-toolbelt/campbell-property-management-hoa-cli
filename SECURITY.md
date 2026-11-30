@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately via GitHub's
-[security advisories](https://github.com/piekstra/campbell-property-management-hoa-cli/security/advisories/new)
+[security advisories](https://github.com/property-toolbelt/campbell-property-management-hoa-cli/security/advisories/new)
 rather than a public issue.
 
 ## Threat model

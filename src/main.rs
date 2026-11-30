@@ -28,7 +28,7 @@ use commands::{account, api, community, documents, money, profile, requests, Ctx
 use config::{Config, KEYCHAIN_ACCOUNT, TOKEN_ACCOUNT};
 
 const BIN: &str = "cpmfl";
-const REPO: &str = "piekstra/campbell-property-management-hoa-cli";
+const REPO: &str = "property-toolbelt/campbell-property-management-hoa-cli";
 
 /// Campbell Property Management HOA portal from the command line — balance,
 /// ledger, payments, documents, and requests. Unofficial.
