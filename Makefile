@@ -33,7 +33,8 @@ clean:
 # `cargo install` ad-hoc signs, which gives the binary a *new* code identity
 # every time. macOS scopes keychain "Always Allow" grants to that identity, so
 # an unsigned reinstall silently revokes them and the next run prompts again.
-# Re-signing with the stable shared identity keeps one grant valid across every
+# Re-signing with a stable identity (Apple Development when the keychain has
+# one, else the family's pk-cli-codesign) keeps one grant valid across every
 # future install.
 install: SIGN_TARGET = $${CARGO_INSTALL_ROOT:-$$HOME/.cargo}/bin/$(BIN)
 install:

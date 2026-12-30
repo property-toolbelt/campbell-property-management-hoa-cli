@@ -3,6 +3,17 @@
 All notable changes to `cpmfl` are documented here. Newest first. The project follows
 [SemVer](https://semver.org/); until 1.0, minors carry the breaking-change signal.
 
+## 0.2.4 — 2026-12-30
+
+- Built on cli-common v0.60.0, up from v0.27.0: `self-update` re-signs with the Apple Development
+  identity when the keychain has one, so an update no longer brings back a keychain dialog.
+- **A command that nobody watches no longer waits for ever for the keychain.** Without a terminal it
+  ends after 60 seconds with exit 3 (`key_not_read`). Do not run it again at once, since each run
+  raises another dialog: answer the dialog first. `CPMFL_KEYCHAIN_WAIT` sets another wait in
+  seconds, `0` for none.
+- The MCP tools' argument and description texts are shorter, to stay inside the 8,000-character
+  budget now that each list's output schema carries `warnings`.
+
 ## 0.2.3 — 2026-11-03
 
 - `campbell_requests` pages by position, as `campbell_bills` and `campbell_payments` now do, so a row

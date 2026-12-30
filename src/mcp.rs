@@ -483,7 +483,7 @@ struct RequestArgs {
     /// Latest date submitted, YYYY-MM-DD.
     #[serde(default)]
     until: Option<String>,
-    /// Also list requests the association has closed (default: open ones only).
+    /// Also list closed requests.
     #[serde(default)]
     include_closed: Option<bool>,
     #[serde(flatten)]
@@ -516,12 +516,10 @@ struct RequestItem {
 /// `campbell_documents`' arguments.
 #[derive(Debug, Deserialize, JsonSchema)]
 struct DocumentArgs {
-    /// Words to find in document names, across the whole library. Omit to list
-    /// a folder.
+    /// Words in document names, across the library; omit to list a folder.
     #[serde(default)]
     query: Option<String>,
-    /// A folder_id from an earlier call, to list that folder; omit for the top
-    /// of the library. Not with query.
+    /// A folder_id to list; omit for the library's top. Not with query.
     #[serde(default)]
     folder: Option<u64>,
     #[serde(flatten)]
@@ -762,14 +760,9 @@ fn tighten(tool: &mut ToolDef) {
             "account",
             "Its number, or a unique part of its address. Omit for the default.",
         ),
-        (
-            "cursor",
-            "A result's next_cursor, to continue the same query.",
-        ),
-        (
-            "response_format",
-            "`detailed` adds ids and provider detail.",
-        ),
+        ("limit", "1 to 200 (default 25)."),
+        ("cursor", "A result's next_cursor, to continue it."),
+        ("response_format", "`detailed` adds ids."),
     ] {
         if let Some(description) = tool
             .input_schema
@@ -793,8 +786,7 @@ impl<R: Reads> Toolset for CampbellTools<R> {
                 "Campbell HOA requests",
                 "Lists the homeowner requests the user submitted (work orders, architectural \
                  applications, questions), newest day first. Use it to see where a request stands. \
-                 Items carry submitted, kind, subject, status and closed (detailed adds id). \
-                 Open ones only unless include_closed.",
+                 Open ones only unless include_closed; detailed adds id.",
             )
             .input::<RequestArgs>()
             .output::<Page<RequestItem>>(),
@@ -804,9 +796,8 @@ impl<R: Reads> Toolset for CampbellTools<R> {
                 "campbell_documents",
                 "Campbell HOA documents",
                 "Finds the association's published documents by name, or lists a folder. Use it \
-                 for governing documents, budgets, minutes and financial statements. Returns \
-                 association and items with name, kind, last_modified, path and, on folders, \
-                 folder_id (detailed adds id). It gives no contents or links.",
+                 for governing documents, budgets, minutes and financial statements. A \
+                 folder's folder_id lists it; detailed adds id. It gives no contents or links.",
             )
             .input::<DocumentArgs>()
             .output::<DocumentsOut>(),
